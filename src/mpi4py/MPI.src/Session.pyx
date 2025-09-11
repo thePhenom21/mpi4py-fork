@@ -114,6 +114,17 @@ cdef class Session:
             self.ob_mpi, cname, &group.ob_mpi) )
         return group
 
+    --- DynProcs
+
+    def Set_pset_data(self, pset_name: str, Info info: Info = INFO_NULL) -> int:
+        cdef char *cname = NULL
+        pset_name = asmpistr(pset_name, &cname)
+        cdef int rc = MPI_Session_set_pset_data(self.ob_mpi, cname, info.ob_mpi)
+        CHKERR(rc)
+        return rc
+
+    ----
+
     # Buffer Allocation and Usage
     # ---------------------------
 

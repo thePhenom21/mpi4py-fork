@@ -114,7 +114,7 @@ cdef class Session:
             self.ob_mpi, cname, &group.ob_mpi) )
         return group
 
-    --- DynProcs
+    # --- DynProcs
 
     def Set_pset_data(self, pset_name: str, Info info: Info = INFO_NULL) -> int:
         cdef char *cname = NULL
@@ -123,7 +123,7 @@ cdef class Session:
         CHKERR(rc)
         return rc
 
-    ----
+    # ----
 
     # Buffer Allocation and Usage
     # ---------------------------

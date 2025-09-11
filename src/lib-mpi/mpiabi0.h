@@ -858,6 +858,14 @@ PyMPI_EXTERN int MPI_Group_from_session_pset(MPI_Session a0,char a1[],MPI_Group*
 PyMPI_LOCAL int _pympi_MPI_Group_from_session_pset(MPI_Session a0,char a1[],MPI_Group* a2) { _pympi_CALL(MPI_Group_from_session_pset,a0,a1,a2); }
 #define MPI_Group_from_session_pset _pympi_MPI_Group_from_session_pset
 
+#undef MPI_Session_set_pset_data
+#ifndef PyMPI_HAVE_MPI_Session_set_pset_data
+PyMPI_EXTERN int MPI_Session_set_pset_data(MPI_Session a0, const char *a1, MPI_Info a2);
+#endif
+#define _pympi__MPI_Session_set_pset_data(...) PyMPI_UNAVAILABLE("MPI_Session_set_pset_data")
+PyMPI_LOCAL int _pympi_MPI_Session_set_pset_data(MPI_Session a0, const char *a1, MPI_Info a2) { _pympi_CALL(MPI_Session_set_pset_data,a0,a1,a2); }
+#define MPI_Session_set_pset_data _pympi_MPI_Session_set_pset_data
+
 #undef MPI_Session_create_errhandler
 #ifndef PyMPI_HAVE_MPI_Session_create_errhandler
 PyMPI_EXTERN int MPI_Session_create_errhandler(MPI_Session_errhandler_function* a0,MPI_Errhandler* a1);

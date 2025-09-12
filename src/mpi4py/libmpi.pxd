@@ -419,6 +419,10 @@ cdef extern from "<mpi.h>" nogil:
     int MPI_Session_get_pset_info(MPI_Session, char[], MPI_Info*)
     int MPI_Group_from_session_pset(MPI_Session, char[], MPI_Group*)
 
+    #-------DynProcs
+    int MPI_Session_set_pset_data(MPI_Session, const char[], MPI_Info)
+    ------
+
     ctypedef void MPI_Session_errhandler_function(MPI_Session*,int*,...)
     int MPI_Session_create_errhandler(MPI_Session_errhandler_function*, MPI_Errhandler*)
     int MPI_Session_get_errhandler(MPI_Session, MPI_Errhandler*)

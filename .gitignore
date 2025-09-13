@@ -25,3 +25,4 @@
 /src/lib-mpi/pympiconf.h
 
 .vscode/*
+.idea/**

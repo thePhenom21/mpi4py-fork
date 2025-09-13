@@ -858,6 +858,8 @@ PyMPI_EXTERN int MPI_Group_from_session_pset(MPI_Session a0,char a1[],MPI_Group*
 PyMPI_LOCAL int _pympi_MPI_Group_from_session_pset(MPI_Session a0,char a1[],MPI_Group* a2) { _pympi_CALL(MPI_Group_from_session_pset,a0,a1,a2); }
 #define MPI_Group_from_session_pset _pympi_MPI_Group_from_session_pset
 
+// DynProcs
+
 #undef MPI_Session_set_pset_data
 #ifndef PyMPI_HAVE_MPI_Session_set_pset_data
 PyMPI_EXTERN int MPI_Session_set_pset_data(MPI_Session a0, const char *a1, MPI_Info a2);
@@ -865,6 +867,66 @@ PyMPI_EXTERN int MPI_Session_set_pset_data(MPI_Session a0, const char *a1, MPI_I
 #define _pympi__MPI_Session_set_pset_data(...) PyMPI_UNAVAILABLE("MPI_Session_set_pset_data")
 PyMPI_LOCAL int _pympi_MPI_Session_set_pset_data(MPI_Session a0, const char *a1, MPI_Info a2) { _pympi_CALL(MPI_Session_set_pset_data,a0,a1,a2); }
 #define MPI_Session_set_pset_data _pympi_MPI_Session_set_pset_data
+
+#undef MPI_Session_get_pset_data
+#ifndef PyMPI_HAVE_MPI_Session_get_pset_data
+PyMPI_EXTERN int MPI_Session_get_pset_data(MPI_Session a0, const char *a1, char *a2, char **a3, int a4, int a5, MPI_Info *a6);
+#endif
+#define _pympi__MPI_Session_get_pset_data(...) PyMPI_UNAVAILABLE("MPI_Session_get_pset_data")
+PyMPI_LOCAL int _pympi_MPI_Session_get_pset_data(MPI_Session a0, const char *a1, char *a2, char **a3, int a4, int a5, MPI_Info *a6) { _pympi_CALL(MPI_Session_get_pset_data,a0,a1,a2,a3,a4,a5,a6); }
+#define MPI_Session_get_pset_data _pympi_MPI_Session_get_pset_data
+
+#undef MPI_Session_get_pset_data_nb
+#ifndef PyMPI_HAVE_MPI_Session_get_pset_data_nb
+PyMPI_EXTERN int MPI_Session_get_pset_data_nb(MPI_Session a0, const char *a1, char *a2, char **a3, int a4, int a5, MPI_Info *a6, MPI_Request *a7);
+#endif
+#define _pympi__MPI_Session_get_pset_data_nb(...) PyMPI_UNAVAILABLE("MPI_Session_get_pset_data_nb")
+PyMPI_LOCAL int _pympi_MPI_Session_get_pset_data_nb(MPI_Session a0, const char *a1, char *a2, char **a3, int a4, int a5, MPI_Info *a6, MPI_Request *a7) { _pympi_CALL(MPI_Session_get_pset_data_nb,a0,a1,a2,a3,a4,a5,a6,a7); }
+#define MPI_Session_get_pset_data_nb _pympi_MPI_Session_get_pset_data_nb
+
+#undef MPI_Session_dyn_v2a_psetop
+#ifndef PyMPI_HAVE_MPI_Session_dyn_v2a_psetop
+PyMPI_EXTERN int MPI_Session_dyn_v2a_psetop(MPI_Session a0, int *a1, char **a2, int a3, char ***a4, int *a5, MPI_Info a6);
+#endif
+#define _pympi__MPI_Session_dyn_v2a_psetop(...) PyMPI_UNAVAILABLE("MPI_Session_dyn_v2a_psetop")
+PyMPI_LOCAL int _pympi_MPI_Session_dyn_v2a_psetop(MPI_Session a0, int *a1, char **a2, int a3, char ***a4, int *a5, MPI_Info a6) { _pympi_CALL(MPI_Session_dyn_v2a_psetop,a0,a1,a2,a3,a4,a5,a6); }
+#define MPI_Session_dyn_v2a_psetop _pympi_MPI_Session_dyn_v2a_psetop
+
+
+#undef MPI_Session_dyn_v2a_psetop_nb
+#ifndef PyMPI_HAVE_MPI_Session_dyn_v2a_psetop_nb
+PyMPI_EXTERN int MPI_Session_dyn_v2a_psetop_nb(MPI_Session a0, int *a1, char **a2, int a3, char ***a4, int *a5, MPI_Info a6, MPI_Request *a7);
+#endif
+#define _pympi__MPI_Session_dyn_v2a_psetop_nb(...) PyMPI_UNAVAILABLE("MPI_Session_dyn_v2a_psetop_nb")
+PyMPI_LOCAL int _pympi_MPI_Session_dyn_v2a_psetop_nb(MPI_Session a0, int *a1, char **a2, int a3, char ***a4, int *a5, MPI_Info a6, MPI_Request *a7) { _pympi_CALL(MPI_Session_dyn_v2a_psetop_nb,a0,a1,a2,a3,a4,a5,a6,a7); }
+#define MPI_Session_dyn_v2a_psetop_nb _pympi_MPI_Session_dyn_v2a_psetop_nb
+
+#undef MPI_Session_dyn_v2a_query_psetop
+#ifndef PyMPI_HAVE_MPI_Session_dyn_v2a_query_psetop
+PyMPI_EXTERN int MPI_Session_dyn_v2a_query_psetop(MPI_Session a0, char *a1, char *a2, int *a3, char ***a4, int *a5);
+#endif
+#define _pympi__MPI_Session_dyn_v2a_query_psetop(...) PyMPI_UNAVAILABLE("MPI_Session_dyn_v2a_query_psetop")
+PyMPI_LOCAL int _pympi_MPI_Session_dyn_v2a_query_psetop(MPI_Session a0, char *a1, char *a2, int *a3, char ***a4, int *a5) { _pympi_CALL(MPI_Session_dyn_v2a_query_psetop,a0,a1,a2,a3,a4,a5); }
+#define MPI_Session_dyn_v2a_query_psetop _pympi_MPI_Session_dyn_v2a_query_psetop
+
+#undef MPI_Session_dyn_v2a_query_psetop_nb
+#ifndef PyMPI_HAVE_MPI_Session_dyn_v2a_query_psetop_nb
+PyMPI_EXTERN int MPI_Session_dyn_v2a_query_psetop_nb(MPI_Session a0, char *a1, char *a2, int *a3, char ***a4, int *a5, MPI_Request *a6);
+#endif
+#define _pympi__MPI_Session_dyn_v2a_query_psetop_nb(...) PyMPI_UNAVAILABLE("MPI_Session_dyn_v2a_query_psetop_nb")
+PyMPI_LOCAL int _pympi_MPI_Session_dyn_v2a_query_psetop_nb(MPI_Session a0, char *a1, char *a2, int *a3, char ***a4, int *a5, MPI_Request *a6) { _pympi_CALL(MPI_Session_dyn_v2a_query_psetop_nb,a0,a1,a2,a3,a4,a5,a6); }
+#define MPI_Session_dyn_v2a_query_psetop_nb _pympi_MPI_Session_dyn_v2a_query_psetop_nb
+
+#undef MPI_Session_dyn_finalize_psetop
+#ifndef PyMPI_HAVE_MPI_Session_dyn_finalize_psetop
+PyMPI_EXTERN int MPI_Session_dyn_finalize_psetop(MPI_Session a0, char *a1);
+#endif
+#define _pympi__MPI_Session_dyn_finalize_psetop(...) PyMPI_UNAVAILABLE("MPI_Session_dyn_finalize_psetop")
+PyMPI_LOCAL int _pympi_MPI_Session_dyn_finalize_psetop(MPI_Session a0, char *a1) { _pympi_CALL(MPI_Session_dyn_finalize_psetop,a0,a1); }
+#define MPI_Session_dyn_finalize_psetop _pympi_MPI_Session_dyn_finalize_psetop
+
+
+//--------------------
 
 #undef MPI_Session_create_errhandler
 #ifndef PyMPI_HAVE_MPI_Session_create_errhandler

@@ -420,8 +420,15 @@ cdef extern from "<mpi.h>" nogil:
     int MPI_Group_from_session_pset(MPI_Session, char[], MPI_Group*)
 
     #-------DynProcs
-    int MPI_Session_set_pset_data(MPI_Session, const char[], MPI_Info)
-    ------
+    int MPI_Session_set_pset_data(MPI_Session session, const char *pset_name, MPI_Info info)
+    int MPI_Session_get_pset_data(MPI_Session session, char *coll_pset_name, char *pset_name, char **keys, int nkeys, int wait, MPI_Info *info_used)
+    int MPI_Session_get_pset_data_nb(MPI_Session session, char *coll_pset_name, char *pset_name, char **keys, int nkeys, int wait, MPI_Info *info_used, MPI_Request *request)
+    int MPI_Session_dyn_v2a_psetop(MPI_Session session, int *op, char **input_psets, int ninput, char ***output_psets, int *noutput, MPI_Info info)
+    int MPI_Session_dyn_v2a_psetop_nb(MPI_Session session, int *op, char **input_psets, int ninput, char ***output_psets, int *noutput, MPI_Info info, MPI_Request *request)
+    int MPI_Session_dyn_v2a_query_psetop(MPI_Session session, char *coll_pset, char *pset_name, int *op, char ***output_psets, int *noutput_psets)
+    int MPI_Session_dyn_v2a_query_psetop_nb(MPI_Session session, char *coll_pset, char *pset_name, int *op, char ***output_psets, int *noutput_psets, MPI_Request *request)
+    int MPI_Session_dyn_finalize_psetop(MPI_Session session, char *pset_name)
+    # ------
 
     ctypedef void MPI_Session_errhandler_function(MPI_Session*,int*,...)
     int MPI_Session_create_errhandler(MPI_Session_errhandler_function*, MPI_Errhandler*)

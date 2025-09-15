@@ -712,7 +712,8 @@ class Session:
     def Dyn_v2a_query_psetop_nb(self, coll_pset_name: str, pset_name: str) -> Request: ...
     def Dyn_finalize_psetop(self, pset_name: str) -> None: ...
 
-    #-----
+
+    # -----
 
     def Attach_buffer(self, buf: Buffer | None) -> None: ...
     def Detach_buffer(self) -> Buffer | None: ...
@@ -732,6 +733,16 @@ class Session:
     handle: int
 
 SESSION_NULL: Final[Session] = ...
+PSETOP_NULL: Final[int] = 0
+PSETOP_ADD: Final[int] = 1
+PSETOP_SUB: Final[int] = 2
+PSETOP_SPLIT : Final[int] = 3
+PSETOP_UNION : Final[int] = 4
+PSETOP_DIFFERENCE : Final[int] = 5
+PSETOP_INTERSECTION : Final[int] = 6
+PSETOP_GROW : Final[int] = 7
+PSETOP_SHRINK : Final[int] = 8
+PSETOP_REPLACE : Final[int] = 9
 
 class Comm:
     def __new__(cls, comm: Comm | None = None) -> Self: ...

@@ -428,6 +428,17 @@ cdef extern from "<mpi.h>" nogil:
     int MPI_Session_dyn_v2a_query_psetop(MPI_Session session, char *coll_pset, char *pset_name, int *op, char ***output_psets, int *noutput_psets)
     int MPI_Session_dyn_v2a_query_psetop_nb(MPI_Session session, char *coll_pset, char *pset_name, int *op, char ***output_psets, int *noutput_psets, MPI_Request *request)
     int MPI_Session_dyn_finalize_psetop(MPI_Session session, char *pset_name)
+
+    int MPI_PSETOP_NULL
+    int MPI_PSETOP_ADD
+    int MPI_PSETOP_SUB
+    int MPI_PSETOP_SPLIT
+    int MPI_PSETOP_UNION
+    int MPI_PSETOP_DIFFERENCE
+    int MPI_PSETOP_INTERSECTION
+    int MPI_PSETOP_GROW
+    int MPI_PSETOP_SHRINK
+    int MPI_PSETOP_REPLACE
     # ------
 
     ctypedef void MPI_Session_errhandler_function(MPI_Session*,int*,...)

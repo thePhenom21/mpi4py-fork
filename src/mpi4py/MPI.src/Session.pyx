@@ -197,10 +197,11 @@ cdef class Session:
             if c_pset_name != NULL:
                 PyMem_Free(c_pset_name)
 
+        request.ob_buf = info
         return request
 
 
-    def Dyn_v2a_psetop(self, op: int, input_psets: Sequence[str], Info info: Info = INFO_NULL) -> tuple[int, list[str]]:
+    def Dyn_v2a_psetop(self, op: int, input_psets: Sequence[str], Info info: Info = INFO_NULL) -> tuple[list[str], int]:
 
         cdef int c_op = op
         cdef int ninput = len(input_psets)
@@ -251,6 +252,7 @@ cdef class Session:
             PyMem_Free(c_input_psets[i])
         PyMem_Free(c_input_psets)
 
+        request.ob_buf = (c_output_psets, noutput)
         return request
 
     def Dyn_v2a_query_psetop(self, coll_pset_name: str, pset_name: str) -> tuple[int, list[str], int]:
@@ -265,7 +267,7 @@ cdef class Session:
         pset_name = asmpistr(pset_name, &c_pset_name)
 
         try:
-            CHKERR(MPI_Session_dyn_v2a_query_psetop(self.ob_mpi,c_coll_pset_name,c_pset_name,&op,&c_output_psets,&noutput))
+            CHKERR(MPI_Session_dyn_v2a_query_psetop(self.ob_mpi, c_coll_pset_name, c_pset_name, &op, &c_output_psets, &noutput))
 
             output_psets: list[str] = []
             for i in range(noutput):
@@ -310,7 +312,8 @@ cdef class Session:
             if c_pset_name != NULL:
                 PyMem_Free(c_pset_name)
 
-        return op, output_psets, noutput
+        request.ob_buf = (op, output_psets, noutput)
+        return request
 
     def Dyn_finalize_psetop(self, pset_name: str) -> None:
 

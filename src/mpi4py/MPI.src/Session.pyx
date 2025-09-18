@@ -185,7 +185,7 @@ cdef class Session:
                     c_keys[i] = c_key
 
         try:
-            CHKERR(MPI_Session_get_pset_data_nb(self.ob_mpi, c_coll_pset_name, c_pset_name, c_keys, nkeys, wait, &info.ob_mpi, &request.ob_mpi))
+            with nogil: CHKERR(MPI_Session_get_pset_data_nb(self.ob_mpi, c_coll_pset_name, c_pset_name, c_keys, nkeys, wait, &info.ob_mpi, &request.ob_mpi))
         finally:
             if c_keys != NULL:
                 for i in range(nkeys):
@@ -214,16 +214,19 @@ cdef class Session:
         cdef char **c_output_psets = NULL
         cdef int noutput = 0
 
-        CHKERR(MPI_Session_dyn_v2a_psetop(self.ob_mpi, &c_op, c_input_psets, ninput, &c_output_psets, &noutput, info.ob_mpi))
-
         output_psets = []
-        for i in range(noutput):
-            output_psets.append(mpistr(c_output_psets[i]))
-            PyMem_Free(c_output_psets[i])
-        PyMem_Free(c_output_psets)
-        for i in range(ninput):
-            PyMem_Free(c_input_psets[i])
-        PyMem_Free(c_input_psets)
+
+        try:
+            CHKERR(MPI_Session_dyn_v2a_psetop(self.ob_mpi, &c_op, c_input_psets, ninput, &c_output_psets, &noutput, info.ob_mpi))
+
+        finally:
+            for i in range(noutput):
+                output_psets.append(mpistr(c_output_psets[i]))
+                PyMem_Free(c_output_psets[i])
+            PyMem_Free(c_output_psets)
+            for i in range(ninput):
+                PyMem_Free(c_input_psets[i])
+            PyMem_Free(c_input_psets)
 
         return c_op, output_psets
 
@@ -241,16 +244,18 @@ cdef class Session:
         cdef int noutput = 0
         cdef Request request = <Request> New(Request)
 
-        CHKERR(MPI_Session_dyn_v2a_psetop_nb(self.ob_mpi, &c_op, c_input_psets, ninput, &c_output_psets, &noutput, info.ob_mpi, &request.ob_mpi))
-
         output_psets = []
-        for i in range(noutput):
-            output_psets.append(mpistr(c_output_psets[i]))
-            PyMem_Free(c_output_psets[i])
-        PyMem_Free(c_output_psets)
-        for i in range(ninput):
-            PyMem_Free(c_input_psets[i])
-        PyMem_Free(c_input_psets)
+        try:
+            with nogil: CHKERR(MPI_Session_dyn_v2a_psetop_nb(self.ob_mpi, &c_op, c_input_psets, ninput, &c_output_psets, &noutput, info.ob_mpi, &request.ob_mpi))
+
+        finally:
+            for i in range(noutput):
+                output_psets.append(mpistr(c_output_psets[i]))
+                PyMem_Free(c_output_psets[i])
+            PyMem_Free(c_output_psets)
+            for i in range(ninput):
+                PyMem_Free(c_input_psets[i])
+            PyMem_Free(c_input_psets)
 
         request.ob_buf = (output_psets, noutput)
         return request
@@ -266,17 +271,16 @@ cdef class Session:
         coll_pset_name = asmpistr(coll_pset_name, &c_coll_pset_name)
         pset_name = asmpistr(pset_name, &c_pset_name)
 
+        output_psets: list[str] = []
         try:
             CHKERR(MPI_Session_dyn_v2a_query_psetop(self.ob_mpi, c_coll_pset_name, c_pset_name, &op, &c_output_psets, &noutput))
 
-            output_psets: list[str] = []
+        finally:
             for i in range(noutput):
                 output_psets.append(mpistr(c_output_psets[i]))
                 PyMem_Free(c_output_psets[i])
 
             PyMem_Free(c_output_psets)
-
-        finally:
             if c_coll_pset_name != NULL:
                 PyMem_Free(c_coll_pset_name)
             if c_pset_name != NULL:
@@ -296,17 +300,16 @@ cdef class Session:
         pset_name = asmpistr(pset_name, &c_pset_name)
         cdef Request request = <Request> New(Request)
 
+        output_psets: list[str] = []
         try:
-            CHKERR(MPI_Session_dyn_v2a_query_psetop_nb(self.ob_mpi, c_coll_pset_name, c_pset_name, &op, &c_output_psets, &noutput, &request.ob_mpi))
+            with nogil: CHKERR(MPI_Session_dyn_v2a_query_psetop_nb(self.ob_mpi, c_coll_pset_name, c_pset_name, &op, &c_output_psets, &noutput, &request.ob_mpi))
 
-            output_psets: list[str] = []
+        finally:
             for i in range(noutput):
                 output_psets.append(mpistr(c_output_psets[i]))
                 PyMem_Free(c_output_psets[i])
-
             PyMem_Free(c_output_psets)
 
-        finally:
             if c_coll_pset_name != NULL:
                 PyMem_Free(c_coll_pset_name)
             if c_pset_name != NULL:

@@ -252,7 +252,7 @@ cdef class Session:
             PyMem_Free(c_input_psets[i])
         PyMem_Free(c_input_psets)
 
-        request.ob_buf = (c_output_psets, noutput)
+        request.ob_buf = (output_psets, noutput)
         return request
 
     def Dyn_v2a_query_psetop(self, coll_pset_name: str, pset_name: str) -> tuple[int, list[str], int]:

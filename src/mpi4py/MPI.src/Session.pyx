@@ -120,7 +120,7 @@ cdef class Session:
 
         cdef char *c_pset_name = NULL
         pset_name = asmpistr(pset_name, &c_pset_name)
-        CHKERR(MPI_Session_set_pset_data(self.ob_mpi, c_pset_name, info.ob_mpi))
+        with nogil: CHKERR(MPI_Session_set_pset_data(self.ob_mpi, c_pset_name, info.ob_mpi))
 
     def Get_pset_data(self, coll_pset_name: str, pset_name: str, keys: Sequence[str], wait: int = 0) -> Info:
 
@@ -128,6 +128,7 @@ cdef class Session:
         cdef char *c_pset_name = NULL
         cdef char **c_keys = NULL
         cdef char *c_key = NULL
+        cdef int c_wait = wait
         cdef int nkeys = 0
         cdef int i, n
         cdef Info info = <Info> New(Info)
@@ -146,7 +147,7 @@ cdef class Session:
                     c_keys[i] = c_key
 
         try:
-            CHKERR(MPI_Session_get_pset_data(self.ob_mpi, c_coll_pset_name, c_pset_name, c_keys, nkeys, wait, &info.ob_mpi))
+            with nogil: CHKERR(MPI_Session_get_pset_data(self.ob_mpi, c_coll_pset_name, c_pset_name, c_keys, nkeys, c_wait, &info.ob_mpi))
         finally:
             if c_keys != NULL:
                 for i in range(nkeys):
@@ -166,6 +167,7 @@ cdef class Session:
         cdef char *c_pset_name = NULL
         cdef char **c_keys = NULL
         cdef char *c_key = NULL
+        cdef int c_wait = wait
         cdef int nkeys = 0
         cdef int i, n
         cdef Info info = <Info> New(Info)
@@ -185,7 +187,7 @@ cdef class Session:
                     c_keys[i] = c_key
 
         try:
-            with nogil: CHKERR(MPI_Session_get_pset_data_nb(self.ob_mpi, c_coll_pset_name, c_pset_name, c_keys, nkeys, wait, &info.ob_mpi, &request.ob_mpi))
+            with nogil: CHKERR(MPI_Session_get_pset_data_nb(self.ob_mpi, c_coll_pset_name, c_pset_name, c_keys, nkeys, c_wait, &info.ob_mpi, &request.ob_mpi))
         finally:
             if c_keys != NULL:
                 for i in range(nkeys):
@@ -217,7 +219,7 @@ cdef class Session:
         output_psets = []
 
         try:
-            CHKERR(MPI_Session_dyn_v2a_psetop(self.ob_mpi, &c_op, c_input_psets, ninput, &c_output_psets, &noutput, info.ob_mpi))
+            with nogil: CHKERR(MPI_Session_dyn_v2a_psetop(self.ob_mpi, &c_op, c_input_psets, ninput, &c_output_psets, &noutput, info.ob_mpi))
 
         finally:
             for i in range(noutput):
@@ -273,7 +275,7 @@ cdef class Session:
 
         output_psets: list[str] = []
         try:
-            CHKERR(MPI_Session_dyn_v2a_query_psetop(self.ob_mpi, c_coll_pset_name, c_pset_name, &op, &c_output_psets, &noutput))
+            with nogil: CHKERR(MPI_Session_dyn_v2a_query_psetop(self.ob_mpi, c_coll_pset_name, c_pset_name, &op, &c_output_psets, &noutput))
 
         finally:
             for i in range(noutput):
@@ -322,7 +324,7 @@ cdef class Session:
 
         cdef char *c_pset_name = NULL
         pset_name = asmpistr(pset_name, &c_pset_name)
-        CHKERR(MPI_Session_dyn_finalize_psetop(self.ob_mpi, c_pset_name))
+        with nogil: CHKERR(MPI_Session_dyn_finalize_psetop(self.ob_mpi, c_pset_name))
 
     # ----
 

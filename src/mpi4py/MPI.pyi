@@ -736,13 +736,17 @@ SESSION_NULL: Final[Session] = ...
 PSETOP_NULL: Final[int] = 0
 PSETOP_ADD: Final[int] = 1
 PSETOP_SUB: Final[int] = 2
-PSETOP_SPLIT : Final[int] = 3
-PSETOP_UNION : Final[int] = 4
-PSETOP_DIFFERENCE : Final[int] = 5
-PSETOP_INTERSECTION : Final[int] = 6
-PSETOP_GROW : Final[int] = 7
-PSETOP_SHRINK : Final[int] = 8
-PSETOP_REPLACE : Final[int] = 9
+PSETOP_REPLACE: Final[int] = 3
+PSETOP_MALLEABLE: Final[int] = 4
+PSETOP_GROW: Final[int] = 5
+PSETOP_SHRINK: Final[int] = 6
+PSETOP_UNION: Final[int] = 7
+PSETOP_DIFFERENCE: Final[int] = 8
+PSETOP_INTERSECTION: Final[int] = 9
+PSETOP_SPLIT: Final[int] = 10
+PSETOP_CANCEL: Final[int] = 11
+PSETOP_UPDATE: Final[int] = 12
+
 
 class Comm:
     def __new__(cls, comm: Comm | None = None) -> Self: ...

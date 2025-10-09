@@ -439,6 +439,9 @@ cdef extern from "<mpi.h>" nogil:
     int MPI_PSETOP_GROW
     int MPI_PSETOP_SHRINK
     int MPI_PSETOP_REPLACE
+    int MPI_PSETOP_CANCEL
+    int MPI_PSETOP_UPDATE
+    int MPI_PSETOP_MALLEABLE
     # ------
 
     ctypedef void MPI_Session_errhandler_function(MPI_Session*,int*,...)

@@ -116,11 +116,15 @@ cdef class Session:
 
     # --- DynProcs
 
-    def Set_pset_data(self, pset_name: str, Info info: Info = INFO_NULL) -> int:
+    def Set_pset_data(self, pset_name: str, Info info: Info = INFO_NULL) -> None:
 
         cdef char *c_pset_name = NULL
         pset_name = asmpistr(pset_name, &c_pset_name)
-        CHKERR(MPI_Session_set_pset_data(self.ob_mpi, c_pset_name, info.ob_mpi))
+        try:
+            CHKERR(MPI_Session_set_pset_data(self.ob_mpi, c_pset_name, info.ob_mpi))
+        finally:
+            if c_pset_name != NULL:
+                PyMem_Free(c_pset_name)
 
     def Get_pset_data(self, coll_pset_name: str, pset_name: str, keys: Sequence[str], wait: int = 0) -> Info:
 
@@ -213,16 +217,18 @@ cdef class Session:
         cdef char **c_output_psets = NULL
         cdef int noutput = 0
 
-        CHKERR(MPI_Session_dyn_v2a_psetop(self.ob_mpi, &c_op, c_input_psets, ninput, &c_output_psets, &noutput, info.ob_mpi))
+        try:
+            CHKERR(MPI_Session_dyn_v2a_psetop(self.ob_mpi, &c_op, c_input_psets, ninput, &c_output_psets, &noutput, info.ob_mpi))
 
-        output_psets = []
-        for i in range(noutput):
-            output_psets.append(mpistr(c_output_psets[i]))
-            PyMem_Free(c_output_psets[i])
-        PyMem_Free(c_output_psets)
-        for i in range(ninput):
-            PyMem_Free(c_input_psets[i])
-        PyMem_Free(c_input_psets)
+            output_psets = []
+            for i in range(noutput):
+                output_psets.append(mpistr(c_output_psets[i]))
+                PyMem_Free(c_output_psets[i])
+            PyMem_Free(c_output_psets)
+        finally:
+            for i in range(ninput):
+                PyMem_Free(c_input_psets[i])
+            PyMem_Free(c_input_psets)
 
         return c_op, output_psets
 
@@ -240,16 +246,12 @@ cdef class Session:
         cdef int noutput = 0
         cdef Request request = <Request> New(Request)
 
-        CHKERR(MPI_Session_dyn_v2a_psetop_nb(self.ob_mpi, &c_op, c_input_psets, ninput, &c_output_psets, &noutput, info.ob_mpi, &request.ob_mpi))
-
-        output_psets = []
-        for i in range(noutput):
-            output_psets.append(mpistr(c_output_psets[i]))
-            PyMem_Free(c_output_psets[i])
-        PyMem_Free(c_output_psets)
-        for i in range(ninput):
-            PyMem_Free(c_input_psets[i])
-        PyMem_Free(c_input_psets)
+        try:
+            CHKERR(MPI_Session_dyn_v2a_psetop_nb(self.ob_mpi, &c_op, c_input_psets, ninput, &c_output_psets, &noutput, info.ob_mpi, &request.ob_mpi))
+        finally:
+            for i in range(ninput):
+                PyMem_Free(c_input_psets[i])
+            PyMem_Free(c_input_psets)
 
         return request
 
@@ -297,26 +299,23 @@ cdef class Session:
         try:
             CHKERR(MPI_Session_dyn_v2a_query_psetop_nb(self.ob_mpi, c_coll_pset_name, c_pset_name, &op, &c_output_psets, &noutput, &request.ob_mpi))
 
-            output_psets: list[str] = []
-            for i in range(noutput):
-                output_psets.append(mpistr(c_output_psets[i]))
-                PyMem_Free(c_output_psets[i])
-
-            PyMem_Free(c_output_psets)
-
         finally:
             if c_coll_pset_name != NULL:
                 PyMem_Free(c_coll_pset_name)
             if c_pset_name != NULL:
                 PyMem_Free(c_pset_name)
 
-        return op, output_psets, noutput
+        return request
 
     def Dyn_finalize_psetop(self, pset_name: str) -> None:
 
         cdef char *c_pset_name = NULL
         pset_name = asmpistr(pset_name, &c_pset_name)
-        CHKERR(MPI_Session_dyn_finalize_psetop(self.ob_mpi, c_pset_name))
+        try:
+            CHKERR(MPI_Session_dyn_finalize_psetop(self.ob_mpi, c_pset_name))
+        finally:
+            if c_pset_name != NULL:
+                PyMem_Free(c_pset_name)
 
     # ----
 
@@ -441,10 +440,13 @@ SESSION_NULL  = __SESSION_NULL__  #: Null session handler
 PSETOP_NULL = 0
 PSETOP_ADD = 1
 PSETOP_SUB = 2
-PSETOP_SPLIT = 3
-PSETOP_UNION = 4
-PSETOP_DIFFERENCE = 5
-PSETOP_INTERSECTION = 6
-PSETOP_GROW = 7
-PSETOP_SHRINK = 8
-PSETOP_REPLACE = 9
+PSETOP_REPLACE = 3
+PSETOP_MALLEABLE = 4
+PSETOP_GROW = 5
+PSETOP_SHRINK = 6
+PSETOP_UNION = 7
+PSETOP_DIFFERENCE = 8
+PSETOP_INTERSECTION = 9
+PSETOP_SPLIT = 10
+PSETOP_CANCEL = 11
+PSETOP_UPDATE = 12
